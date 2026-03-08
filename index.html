@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 марта!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            padding: 60px 80px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+            border: 3px solid #d946ef;
+            min-width: 400px;
+            min-height: 300px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #d946ef;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 2s infinite;
+            position: relative;
+            z-index: 10;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 2.5rem;
+        }
+
+        .flower:nth-child(1) {
+            top: 10px;
+            left: 20px;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 0s;
+        }
+
+        .flower:nth-child(2) {
+            top: 10px;
+            left: 50%;
+            margin-left: -20px;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        .flower:nth-child(3) {
+            top: 10px;
+            right: 20px;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .flower:nth-child(4) {
+            top: 50%;
+            left: 10px;
+            margin-top: -20px;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        .flower:nth-child(5) {
+            top: 50%;
+            right: 10px;
+            margin-top: -20px;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        .flower:nth-child(6) {
+            bottom: 10px;
+            left: 30%;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 2.5s;
+        }
+
+        .flower:nth-child(7) {
+            bottom: 10px;
+            right: 30%;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(5deg);
+            }
+
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .wish {
+            position: absolute;
+            font-size: 2rem;
+            color: white;
+            font-weight: 600;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: wishFade 6s ease-in-out;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes wishFade {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+            }
+            15% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            85% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.8);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <span class="flower">🌸</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌸</span>
+        <h1>С 8 марта!</h1>
+    </div>
+
+    <script>
+        const wishes = ['Счастья', 'Удачи', 'Любви', 'Радости', 'Здоровья', 'Красоты', 'Тепла', 'Улыбок'];
+        let wishIndex = 0;
+        
+        for (let i = 0; i < 20; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+        }
+
+        function createWish() {
+            const wish = document.createElement('div');
+            wish.className = 'wish';
+            wish.textContent = wishes[wishIndex];
+            wishIndex = (wishIndex + 1) % wishes.length;
+            
+            const container = document.querySelector('.container');
+            const rect = container.getBoundingClientRect();
+            
+            let x, y;
+            let attempts = 0;
+            const maxAttempts = 50;
+            
+            do {
+                x = Math.random() * (window.innerWidth - 150) + 50;
+                y = Math.random() * (window.innerHeight - 100) + 50;
+                attempts++;
+            } while (
+                attempts < maxAttempts &&
+                x > rect.left - 100 && 
+                x < rect.right + 50 && 
+                y > rect.top - 80 && 
+                y < rect.bottom + 50
+            );
+            
+            wish.style.left = x + 'px';
+            wish.style.top = y + 'px';
+            document.body.appendChild(wish);
+            
+            setTimeout(() => {
+                wish.remove();
+            }, 6000);
+        }
+
+        setInterval(createWish, 4000);
+        setTimeout(createWish, 500);
+    </script>
+</body>
+
+</html>
